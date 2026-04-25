@@ -1,0 +1,6 @@
+node_modules/
+output/
+.playwright-mcp/
+street-sign-*.png
+progress.md
+.DS_Store

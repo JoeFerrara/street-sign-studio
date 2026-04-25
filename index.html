@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Street Sign Studio</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">United States road-sign learning lab</p>
+          <h1>Street Sign Studio</h1>
+        </div>
+        <div class="top-actions" role="group" aria-label="Learning modes">
+          <button class="mode-tab active" data-mode="learn">Learn</button>
+          <button class="mode-tab" data-mode="quiz">Quiz</button>
+          <button class="mode-tab" data-mode="plan">Plan</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="library-panel" aria-label="Street sign library">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Library</p>
+              <h2>Choose a sign</h2>
+            </div>
+            <span class="count-pill" id="sign-count">0 signs</span>
+          </div>
+          <label class="search-box">
+            <span>Search</span>
+            <input id="search-input" type="search" placeholder="yield, school, railroad...">
+          </label>
+          <div class="filter-row" id="filter-row" aria-label="Filter by sign category"></div>
+          <div class="sign-list" id="sign-list"></div>
+        </section>
+
+        <section class="main-panel" aria-label="Selected sign lesson">
+          <div id="learn-view" class="view active-view">
+            <div class="lesson-grid">
+              <article class="detail-panel">
+                <div class="detail-top">
+                  <div id="selected-sign-art" class="selected-sign-art"></div>
+                  <div class="detail-copy">
+                    <p class="eyebrow" id="selected-category">Regulatory</p>
+                    <h2 id="selected-name">Yield</h2>
+                    <p id="selected-purpose" class="lead"></p>
+                    <div class="cue-row">
+                      <span id="selected-code"></span>
+                      <span id="selected-shape"></span>
+                      <span id="selected-color"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="expectations">
+                  <div>
+                    <h3>Driver expectation</h3>
+                    <p id="driver-expectation"></p>
+                  </div>
+                  <div>
+                    <h3>Pedestrian or cyclist expectation</h3>
+                    <p id="ped-expectation"></p>
+                  </div>
+                  <div>
+                    <h3>Recognition clue</h3>
+                    <p id="recognition-clue"></p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sim-panel">
+                <div class="panel-heading sim-heading">
+                  <div>
+                    <p class="eyebrow">Simulation</p>
+                    <h2 id="sim-title">Yield merge</h2>
+                  </div>
+                  <div class="sim-controls" role="group" aria-label="Simulation controls">
+                    <button id="run-correct" class="primary-btn">Follow sign</button>
+                    <button id="run-ignore" class="danger-btn">Ignore sign</button>
+                    <button id="reset-sim" class="secondary-btn">Reset</button>
+                  </div>
+                </div>
+                <canvas id="sim-canvas" width="900" height="540" aria-label="Animated street-sign scenario"></canvas>
+                <div class="sim-status" id="sim-status">Pick a behavior to watch the scenario.</div>
+              </article>
+            </div>
+          </div>
+
+          <div id="quiz-view" class="view">
+            <article class="quiz-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Practice</p>
+                  <h2>Match the sign to the safest action</h2>
+                </div>
+                <button id="next-quiz" class="secondary-btn">Next</button>
+              </div>
+              <div class="quiz-layout">
+                <div id="quiz-sign" class="quiz-sign"></div>
+                <div>
+                  <p id="quiz-question" class="lead"></p>
+                  <div id="quiz-options" class="quiz-options"></div>
+                  <p id="quiz-feedback" class="quiz-feedback"></p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div id="plan-view" class="view">
+            <article class="plan-panel">
+              <p class="eyebrow">Implementation plan</p>
+              <h2>How the teaching tool is structured</h2>
+              <div class="plan-grid">
+                <div>
+                  <h3>1. Recognize</h3>
+                  <p>Students learn shape, color, legend, and symbol cues before memorizing long definitions.</p>
+                </div>
+                <div>
+                  <h3>2. Explain</h3>
+                  <p>Each sign has plain-language expectations for drivers, pedestrians, and cyclists.</p>
+                </div>
+                <div>
+                  <h3>3. Simulate</h3>
+                  <p>Scenario templates compare safe compliance against risky or unlawful choices with randomized bad outcomes.</p>
+                </div>
+                <div>
+                  <h3>4. Practice</h3>
+                  <p>A quick quiz rotates signs and asks for the expected behavior, reinforcing association and decision-making.</p>
+                </div>
+              </div>
+              <div class="roadmap">
+                <h3>Next expansion path</h3>
+                <p>Add state-specific law notes, instructor-created lesson sets, narrated scenarios, printable worksheets, and a score history for classrooms.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Based on FHWA MUTCD categories and FHWA sign library names. This is an educational prototype, not legal advice; local laws and posted conditions control.
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
