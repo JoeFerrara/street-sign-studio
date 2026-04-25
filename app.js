@@ -84,7 +84,7 @@ const signs = [
   {
     id: "one-way",
     name: "One Way",
-    code: "R6-1",
+    code: "R6-1R",
     category: "Regulatory",
     shape: "Horizontal rectangle",
     color: "Black and white",
@@ -93,7 +93,7 @@ const signs = [
     purpose: "Shows the only legal direction of travel on that street or ramp.",
     driver: "Turn only in the arrow direction and check for cyclists or pedestrians crossing from either side.",
     pedestrian: "Look both ways anyway; wrong-way traffic and bicycles can still appear.",
-    recognition: "Black rectangle with a large white arrow and ONE WAY text.",
+    recognition: "Black rectangle with a large white arrow pointing in the legal travel direction.",
     scenario: "wrongWay",
     risk: 0.46
   },
@@ -179,33 +179,33 @@ const signs = [
   },
   {
     id: "no-parking",
-    name: "No Parking",
+    name: "No Parking Anytime",
     code: "R7-1",
     category: "Regulatory",
     shape: "Vertical rectangle",
     color: "Red, black, and white",
     visual: "parking",
-    label: ["NO", "PARKING"],
-    purpose: "Prohibits parking where stopping would block movement, sight lines, or emergency access.",
+    label: ["NO", "PARKING", "ANY", "TIME"],
+    purpose: "Prohibits parking at any time where stopping would block movement, sight lines, or emergency access.",
     driver: "Do not leave the vehicle parked in the restricted zone. Check arrows, days, and times on plaques.",
     pedestrian: "Clear curbs and sight lines make it easier for drivers and walkers to see each other.",
-    recognition: "Letter P or parking text with red prohibition marking.",
+    recognition: "White regulatory sign with red NO PARKING ANY TIME legend.",
     scenario: "parking",
     risk: 0.2
   },
   {
     id: "disabled-parking",
-    name: "Accessible Parking",
+    name: "Reserved Parking (Accessible)",
     code: "R7-8",
     category: "Regulatory",
     shape: "Vertical rectangle",
     color: "Blue and white",
     visual: "accessible",
-    label: ["PARKING"],
+    label: ["RESERVED", "PARKING"],
     purpose: "Reserves spaces for vehicles with proper disability parking credentials.",
     driver: "Use the space only with valid authorization and keep access aisles clear.",
     pedestrian: "Access aisles are part of the route; do not block them with carts, bikes, or standing groups.",
-    recognition: "Blue wheelchair symbol on a white sign.",
+    recognition: "Reserved parking text paired with the blue wheelchair accessibility symbol.",
     scenario: "parking",
     risk: 0.18
   },
@@ -324,16 +324,16 @@ const signs = [
   {
     id: "school-speed",
     name: "School Speed Limit",
-    code: "S4-3P",
+    code: "S5-1",
     category: "School",
     shape: "Vertical rectangle",
-    color: "Black and white",
+    color: "Fluorescent yellow-green, white, and black",
     visual: "schoolSpeed",
-    label: ["SCHOOL", "SPEED", "LIMIT", "20"],
+    label: ["SCHOOL", "SPEED", "LIMIT", "20", "WHEN", "FLASHING"],
     purpose: "Sets a lower speed when school-zone conditions are active.",
     driver: "Obey the posted school speed during the stated times or when lights flash.",
     pedestrian: "Lower speeds shorten stopping distance, but students should still wait for a clear crossing.",
-    recognition: "Speed limit format paired with SCHOOL wording or flashing beacons.",
+    recognition: "Fluorescent SCHOOL panel above a SPEED LIMIT sign and an active-time message such as WHEN FLASHING.",
     scenario: "school",
     risk: 0.58
   },
@@ -692,7 +692,7 @@ const signs = [
   {
     id: "interstate",
     name: "Interstate Route Shield",
-    code: "M1-1",
+    code: "M1-1.2",
     category: "Guide",
     shape: "Shield",
     color: "Red, white, and blue",
@@ -1696,11 +1696,11 @@ function drawSignOnCanvas(ctx, sign) {
     triangle(ctx, 55, 65, 42, "#ffffff", null, 0, true);
     signText(ctx, ["YIELD"], 55, 72, "#cf2e2e", 17);
   } else if (type === "doNotEnter") {
-    rectSign(ctx, 5, 22, 100, 70, "#cf2e2e", "#ffffff", 4);
+    rectSign(ctx, 5, 5, 100, 100, "#cf2e2e", "#ffffff", 4);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(23, 50, 64, 12);
-    signText(ctx, ["DO NOT", "ENTER"], 55, 38, "#ffffff", 13);
-    signText(ctx, ["ENTER"], 55, 82, "#ffffff", 13);
+    signText(ctx, ["DO NOT"], 55, 34, "#ffffff", 15);
+    signText(ctx, ["ENTER"], 55, 78, "#ffffff", 18);
   } else if (type === "redRect") {
     rectSign(ctx, 3, 28, 104, 58, "#cf2e2e", "#ffffff", 4);
     signText(ctx, sign.label, 55, 52, "#ffffff", 18);
@@ -1708,16 +1708,45 @@ function drawSignOnCanvas(ctx, sign) {
     rectSign(ctx, 0, 28, 110, 58, "#111111", "#ffffff", 3);
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.moveTo(72, 57);
-    ctx.lineTo(50, 39);
-    ctx.lineTo(50, 50);
-    ctx.lineTo(18, 50);
-    ctx.lineTo(18, 64);
-    ctx.lineTo(50, 64);
-    ctx.lineTo(50, 75);
+    ctx.moveTo(15, 57);
+    ctx.lineTo(70, 57);
+    ctx.lineTo(70, 43);
+    ctx.lineTo(100, 57);
+    ctx.lineTo(70, 75);
+    ctx.lineTo(70, 64);
+    ctx.lineTo(15, 64);
     ctx.closePath();
     ctx.fill();
-    signText(ctx, ["ONE WAY"], 72, 92, "#111111", 12);
+    signText(ctx, ["ONE WAY"], 49, 61, "#111111", 11);
+  } else if (type === "pedStop") {
+    rectSign(ctx, 10, 0, 90, 110, "#ffffff", "#111111", 2);
+    ctx.fillStyle = "#c9ef37";
+    ctx.fillRect(10, 0, 90, 20);
+    signText(ctx, ["STATE LAW"], 55, 12, "#111111", 8);
+    polygon(ctx, 55, 43, 22, 8, -Math.PI / 8, "#ce2e2e", "#ffffff", 2);
+    signText(ctx, ["STOP"], 55, 48, "#ffffff", 11);
+    signText(ctx, ["FOR"], 55, 67, "#111111", 8);
+    signText(ctx, ["PEDESTRIANS"], 55, 80, "#111111", 8);
+    ctx.fillStyle = "#111111";
+    ctx.beginPath();
+    ctx.arc(55, 91, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#111111";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(55, 96);
+    ctx.lineTo(50, 106);
+    ctx.moveTo(55, 96);
+    ctx.lineTo(61, 106);
+    ctx.stroke();
+  } else if (type === "pedYield") {
+    rectSign(ctx, 8, 5, 94, 100, "#ffffff", "#111111", 2);
+    signText(ctx, ["YIELD", "HERE TO"], 55, 26, "#111111", 9);
+    triangle(ctx, 55, 55, 23, "#cf2e2e", "#111111", 1.5, true);
+    triangle(ctx, 55, 56, 15, "#ffffff", null, 0, true);
+    signText(ctx, ["PEDESTRIANS"], 55, 82, "#111111", 8);
+    drawArrow(ctx, 55, 98, Math.PI, "#111111");
   } else if (type === "crossbuck") {
     ctx.translate(55, 55);
     ctx.rotate(Math.PI / 4);
@@ -1752,7 +1781,7 @@ function drawSignOnCanvas(ctx, sign) {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    signText(ctx, ["NO", "PASSING"], 38, 56, "#111111", 12);
+    signText(ctx, ["NO", "PASSING", "ZONE"], 40, 56, "#111111", 10);
   } else if (type === "guide") {
     rectSign(ctx, 3, 22, 104, 70, "#1f7b44", "#ffffff", 3);
     signText(ctx, sign.label, 55, 54, "#ffffff", 14);
@@ -1776,19 +1805,28 @@ function drawSignOnCanvas(ctx, sign) {
   } else if (type === "roadClosed") {
     rectSign(ctx, 1, 24, 108, 62, "#ffffff", "#111111", 4);
     signText(ctx, sign.label, 55, 55, "#111111", 17);
-  } else if (type === "speed" || type === "schoolSpeed") {
+  } else if (type === "schoolSpeed") {
+    rectSign(ctx, 16, 0, 78, 110, "#ffffff", "#111111", 2.5);
+    ctx.fillStyle = "#c9ef37";
+    ctx.fillRect(16, 0, 78, 28);
+    signText(ctx, ["SCHOOL"], 55, 17, "#111111", 12);
+    signText(ctx, ["SPEED", "LIMIT"], 55, 45, "#111111", 10);
+    signText(ctx, ["20"], 55, 67, "#111111", 22);
+    signText(ctx, ["WHEN", "FLASHING"], 55, 94, "#111111", 8);
+  } else if (type === "speed") {
     rectSign(ctx, 15, 5, 80, 100, "#ffffff", "#111111", 3);
-    signText(ctx, sign.label, 55, type === "speed" ? 36 : 25, "#111111", type === "speed" ? 14 : 11);
+    signText(ctx, sign.label, 55, 36, "#111111", 14);
   } else if (type === "parking" || type === "accessible" || type === "hov") {
-    rectSign(ctx, 15, 5, 80, 100, type === "accessible" ? "#ffffff" : "#ffffff", type === "accessible" ? "#1e70b7" : "#111111", 3);
-    if (type === "accessible") drawWheelchair(ctx, 55, 50, "#1e70b7");
+    rectSign(ctx, 15, 5, 80, 100, "#ffffff", type === "accessible" ? "#2d8a56" : "#111111", 3);
+    if (type === "accessible") {
+      signText(ctx, ["RESERVED", "PARKING"], 55, 20, "#2d8a56", 8);
+      drawWheelchair(ctx, 55, 61, "#1e70b7");
+    }
     else if (type === "hov") {
       signText(ctx, ["HOV", "2+"], 55, 48, "#111111", 21);
       drawDiamondIcon(ctx, 55, 78, "#111111");
     } else {
-      signText(ctx, ["P"], 55, 45, "#111111", 34);
-      drawNoSlash(ctx, 55, 45, 34);
-      signText(ctx, ["NO PARK"], 55, 86, "#111111", 10);
+      signText(ctx, ["NO", "PARKING", "ANY", "TIME"], 55, 33, "#cf2e2e", 12);
     }
   } else if (type.startsWith("no") || type === "onlyLeft" || type === "keepRight") {
     rectSign(ctx, 8, 8, 94, 94, "#ffffff", "#111111", 3);
@@ -1848,13 +1886,19 @@ function svgShape(sign) {
     return `<polygon points="80,143 12,25 148,25" fill="#cf2e2e"/><polygon points="80,124 31,39 129,39" fill="#fff"/><text x="80" y="80" text-anchor="middle" font-family="Arial" font-size="21" font-weight="900" fill="#cf2e2e">YIELD</text>`;
   }
   if (sign.visual === "doNotEnter") {
-    return `<rect x="18" y="38" width="124" height="84" rx="4" fill="#ce2e2e" stroke="#fff" stroke-width="5"/><circle cx="80" cy="64" r="30" fill="#ce2e2e" stroke="#fff" stroke-width="8"/><rect x="51" y="57" width="58" height="14" fill="#fff"/><text x="80" y="102" text-anchor="middle" font-family="Arial" font-size="18" font-weight="900" fill="#fff">ENTER</text>`;
+    return `<rect x="25" y="25" width="110" height="110" rx="4" fill="#ce2e2e" stroke="#fff" stroke-width="6"/><text x="80" y="63" text-anchor="middle" font-family="Arial" font-size="19" font-weight="900" fill="#fff">DO NOT</text><rect x="48" y="76" width="64" height="15" fill="#fff"/><text x="80" y="116" text-anchor="middle" font-family="Arial" font-size="22" font-weight="900" fill="#fff">ENTER</text>`;
   }
   if (sign.visual === "redRect") {
     return `<rect x="13" y="45" width="134" height="72" rx="4" fill="#ce2e2e" stroke="#fff" stroke-width="5"/>${lines(label, 80, 74, 25, "#fff")}`;
   }
   if (sign.visual === "oneWay") {
-    return `<rect x="11" y="45" width="138" height="70" fill="#111" stroke="#fff" stroke-width="4"/><path d="M32 80h55V62l38 28-38 28v-18H32z" fill="#fff"/><text x="80" y="37" text-anchor="middle" font-family="Arial" font-size="16" font-weight="900" fill="#111">ONE WAY</text>`;
+    return `<rect x="11" y="45" width="138" height="70" fill="#111" stroke="#fff" stroke-width="4"/><path d="M27 81h67V62l40 28-40 28v-18H27z" fill="#fff"/><text x="64" y="96" text-anchor="middle" font-family="Arial" font-size="19" font-weight="900" fill="#111">ONE WAY</text>`;
+  }
+  if (sign.visual === "pedStop") {
+    return `<rect x="40" y="9" width="80" height="142" rx="3" fill="#fff" stroke="#111" stroke-width="3"/><rect x="40" y="9" width="80" height="28" fill="#c9ef37"/><text x="80" y="28" text-anchor="middle" font-family="Arial" font-size="12" font-weight="900">STATE LAW</text><polygon points="${octagonPoints(80, 61, 28)}" fill="#ce2e2e" stroke="#fff" stroke-width="3"/><text x="80" y="70" text-anchor="middle" font-family="Arial" font-size="15" font-weight="900" fill="#fff">STOP</text><text x="80" y="92" text-anchor="middle" font-family="Arial" font-size="12" font-weight="900">FOR</text><text x="80" y="108" text-anchor="middle" font-family="Arial" font-size="10" font-weight="900">PEDESTRIANS</text><circle cx="80" cy="120" r="4" fill="#111"/><path d="M80 126l-8 18M80 126l9 18" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="80" y="151" text-anchor="middle" font-family="Arial" font-size="7" font-weight="900">WITHIN CROSSWALK</text>`;
+  }
+  if (sign.visual === "pedYield") {
+    return `<rect x="28" y="18" width="104" height="124" rx="3" fill="#fff" stroke="#111" stroke-width="3"/><text x="80" y="42" text-anchor="middle" font-family="Arial" font-size="15" font-weight="900">YIELD</text><text x="80" y="59" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900">HERE TO</text><polygon points="80,105 45,68 115,68" fill="#cf2e2e" stroke="#111" stroke-width="2"/><polygon points="80,93 58,73 102,73" fill="#fff"/><text x="80" y="122" text-anchor="middle" font-family="Arial" font-size="10" font-weight="900">PEDESTRIANS</text><path d="M80 129v15" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M68 137l12 14 12-14z" fill="#111"/>`;
   }
   if (sign.visual === "crossbuck") {
     return `<g transform="translate(80 78) rotate(45)"><rect x="-78" y="-14" width="156" height="28" fill="#fff" stroke="#111" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-family="Arial" font-size="14" font-weight="900">RAILROAD</text></g><g transform="translate(80 78) rotate(-45)"><rect x="-78" y="-14" width="156" height="28" fill="#fff" stroke="#111" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-family="Arial" font-size="14" font-weight="900">CROSSING</text></g>`;
@@ -1890,16 +1934,17 @@ function svgShape(sign) {
   if (sign.visual === "roadClosed") {
     return `<rect x="10" y="43" width="140" height="74" fill="#fff" stroke="#111" stroke-width="5"/>${lines(label, 80, 77, 24)}`;
   }
-  if (sign.visual === "speed" || sign.visual === "schoolSpeed") {
-    const y = sign.visual === "schoolSpeed" ? 39 : 48;
-    const size = sign.visual === "schoolSpeed" ? 15 : 20;
-    return `<rect x="38" y="12" width="84" height="136" rx="3" fill="#fff" stroke="#111" stroke-width="4"/>${lines(label, 80, y, size)}`;
+  if (sign.visual === "schoolSpeed") {
+    return `<rect x="36" y="8" width="88" height="144" rx="3" fill="#fff" stroke="#111" stroke-width="4"/><rect x="36" y="8" width="88" height="38" fill="#c9ef37"/><text x="80" y="34" text-anchor="middle" font-family="Arial" font-size="18" font-weight="900">SCHOOL</text><text x="80" y="65" text-anchor="middle" font-family="Arial" font-size="14" font-weight="900">SPEED</text><text x="80" y="80" text-anchor="middle" font-family="Arial" font-size="14" font-weight="900">LIMIT</text><text x="80" y="114" text-anchor="middle" font-family="Arial" font-size="42" font-weight="900">20</text><text x="80" y="136" text-anchor="middle" font-family="Arial" font-size="12" font-weight="900">WHEN FLASHING</text>`;
+  }
+  if (sign.visual === "speed") {
+    return `<rect x="38" y="12" width="84" height="136" rx="3" fill="#fff" stroke="#111" stroke-width="4"/>${lines(label, 80, 48, 20)}`;
   }
   if (sign.visual === "parking") {
-    return `<rect x="39" y="14" width="82" height="132" fill="#fff" stroke="#111" stroke-width="4"/><text x="80" y="78" text-anchor="middle" font-family="Arial" font-size="58" font-weight="900">P</text><circle cx="80" cy="64" r="41" fill="none" stroke="#ce2e2e" stroke-width="7"/><path d="M50 96L110 32" stroke="#ce2e2e" stroke-width="8"/><text x="80" y="120" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900">NO PARKING</text>`;
+    return `<rect x="38" y="14" width="84" height="132" fill="#fff" stroke="#ce2e2e" stroke-width="4"/><text x="80" y="50" text-anchor="middle" font-family="Arial" font-size="18" font-weight="900" fill="#ce2e2e">NO</text><text x="80" y="75" text-anchor="middle" font-family="Arial" font-size="16" font-weight="900" fill="#ce2e2e">PARKING</text><text x="80" y="100" text-anchor="middle" font-family="Arial" font-size="17" font-weight="900" fill="#ce2e2e">ANY</text><text x="80" y="124" text-anchor="middle" font-family="Arial" font-size="17" font-weight="900" fill="#ce2e2e">TIME</text>`;
   }
   if (sign.visual === "accessible") {
-    return `<rect x="38" y="14" width="84" height="132" fill="#fff" stroke="#1e70b7" stroke-width="5"/><circle cx="71" cy="45" r="9" fill="#1e70b7"/><path d="M72 59h21M72 59l-8 35h28l14 28M64 94l-12 23" fill="none" stroke="#1e70b7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="80" y="137" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900" fill="#1e70b7">PARKING</text>`;
+    return `<rect x="38" y="14" width="84" height="132" fill="#fff" stroke="#2d8a56" stroke-width="4"/><text x="80" y="35" text-anchor="middle" font-family="Arial" font-size="12" font-weight="900" fill="#2d8a56">RESERVED</text><text x="80" y="51" text-anchor="middle" font-family="Arial" font-size="12" font-weight="900" fill="#2d8a56">PARKING</text><circle cx="72" cy="72" r="9" fill="#1e70b7"/><path d="M73 86h21M73 86l-8 35h28l14 22M65 121l-13 20" fill="none" stroke="#1e70b7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   if (sign.visual === "hov") {
     return `<rect x="38" y="14" width="84" height="132" fill="#fff" stroke="#111" stroke-width="4"/><text x="80" y="55" text-anchor="middle" font-family="Arial" font-size="28" font-weight="900">HOV</text><text x="80" y="92" text-anchor="middle" font-family="Arial" font-size="32" font-weight="900">2+</text><rect x="68" y="104" width="24" height="24" transform="rotate(45 80 116)" fill="#111"/>`;
