@@ -1,5 +1,53 @@
 const CATEGORIES = ["All", "Regulatory", "Warning", "Pedestrian", "School", "Work", "Guide"];
 
+const SIGN_ASSETS = Object.freeze({
+  "yield": "assets/signs/yield.svg",
+  "stop": "assets/signs/stop.svg",
+  "speed-limit": "assets/signs/speed-limit.svg",
+  "do-not-enter": "assets/signs/do-not-enter.svg",
+  "wrong-way": "assets/signs/wrong-way.svg",
+  "one-way": "assets/signs/one-way.svg",
+  "no-left-turn": "assets/signs/no-left-turn.svg",
+  "no-right-turn": "assets/signs/no-right-turn.svg",
+  "no-u-turn": "assets/signs/no-u-turn.svg",
+  "left-turn-only": "assets/signs/left-turn-only.svg",
+  "keep-right": "assets/signs/keep-right.svg",
+  "no-parking": "assets/signs/no-parking.svg",
+  "disabled-parking": "assets/signs/disabled-parking.svg",
+  "hov": "assets/signs/hov.svg",
+  "stop-for-peds": "assets/signs/stop-for-peds.svg",
+  "yield-here-peds": "assets/signs/yield-here-peds.svg",
+  "railroad-crossbuck": "assets/signs/railroad-crossbuck.svg",
+  "railroad-ahead": "assets/signs/railroad-ahead.svg",
+  "ped-crossing": "assets/signs/ped-crossing.svg",
+  "school-crossing": "assets/signs/school-crossing.svg",
+  "school-speed": "assets/signs/school-speed.svg",
+  "bike-crossing": "assets/signs/bike-crossing.svg",
+  "signal-ahead": "assets/signs/signal-ahead.svg",
+  "stop-ahead": "assets/signs/stop-ahead.svg",
+  "yield-ahead": "assets/signs/yield-ahead.svg",
+  "curve-right": "assets/signs/curve-right.svg",
+  "sharp-turn-left": "assets/signs/sharp-turn-left.svg",
+  "winding-road": "assets/signs/winding-road.svg",
+  "slippery": "assets/signs/slippery.svg",
+  "hill": "assets/signs/hill.svg",
+  "deer": "assets/signs/deer.svg",
+  "merge": "assets/signs/merge.svg",
+  "added-lane": "assets/signs/added-lane.svg",
+  "lane-ends": "assets/signs/lane-ends.svg",
+  "divided-highway": "assets/signs/divided-highway.svg",
+  "two-way": "assets/signs/two-way.svg",
+  "low-clearance": "assets/signs/low-clearance.svg",
+  "road-work": "assets/signs/road-work.svg",
+  "flagger": "assets/signs/flagger.svg",
+  "detour": "assets/signs/detour.svg",
+  "road-closed": "assets/signs/road-closed.svg",
+  "no-passing": "assets/signs/no-passing.svg",
+  "hospital": "assets/signs/hospital.svg"
+});
+
+const signAssetImages = new Map();
+
 const signs = [
   {
     id: "yield",
@@ -41,7 +89,7 @@ const signs = [
     shape: "Vertical rectangle",
     color: "Black and white",
     visual: "speed",
-    label: ["SPEED", "LIMIT", "35"],
+    label: ["SPEED", "LIMIT", "50"],
     purpose: "Sets the legal maximum speed for normal conditions.",
     driver: "Travel at or below the posted speed and reduce further for weather, traffic, pedestrians, or curves.",
     pedestrian: "Posted speed helps estimate stopping distance, but a speeding driver may need much more room.",
@@ -595,17 +643,17 @@ const signs = [
   },
   {
     id: "road-work",
-    name: "Road Work Ahead",
+    name: "Road Work 1000 Ft",
     code: "W20-1",
     category: "Work",
     shape: "Diamond",
     color: "Orange and black",
     visual: "work",
-    label: ["ROAD", "WORK", "AHEAD"],
+    label: ["ROAD", "WORK", "1000 FT"],
     purpose: "Warns of temporary work activity ahead.",
     driver: "Slow, watch for workers and equipment, obey temporary signs, and expect lane changes.",
     pedestrian: "Follow temporary walkways and avoid entering the work space.",
-    recognition: "Orange diamond with black work-zone text or symbols.",
+    recognition: "Orange diamond with black ROAD WORK text and a distance or AHEAD message.",
     scenario: "work",
     risk: 0.6
   },
@@ -783,6 +831,7 @@ const els = {};
 function init() {
   cacheElements();
   bindEvents();
+  preloadSignAssets();
   renderFilters();
   renderList();
   chooseQuizSign();
@@ -1223,7 +1272,7 @@ function drawSpeedScenario(ctx, sign) {
   const t = state.sim.time;
   const carX = mode === "correct" ? progress(90, 650, 0, 5.6) : progress(90, 780, 0, 2.7);
   drawCar(ctx, carX, 330, "#1f78d1", 0, "YOU");
-  drawSpeedBadge(ctx, mode === "correct" ? 33 : 58, 90, 115);
+  drawSpeedBadge(ctx, mode === "correct" ? 48 : 68, 90, 115);
   drawPerson(ctx, 490, 185, "#34495e", t);
   drawPerson(ctx, 520, 190, "#70483a", t + 0.5);
   if (mode === "ignored" && state.sim.incident && t > 2.0) drawImpact(ctx, 510, 330, t);
@@ -1678,10 +1727,24 @@ function drawMiniSign(ctx, sign, x, y, scale) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
-  drawSignOnCanvas(ctx, sign);
+  if (!drawAssetSignOnCanvas(ctx, sign)) {
+    drawSignOnCanvas(ctx, sign);
+  }
   ctx.restore();
   ctx.fillStyle = "#626262";
   ctx.fillRect(x + 42 * scale, y + 112 * scale, 8 * scale, 95 * scale);
+}
+
+function drawAssetSignOnCanvas(ctx, sign) {
+  const image = signAssetImages.get(sign.id);
+  if (!image?.complete || !image.naturalWidth || !image.naturalHeight) return false;
+  const maxWidth = 110;
+  const maxHeight = 110;
+  const ratio = Math.min(maxWidth / image.naturalWidth, maxHeight / image.naturalHeight);
+  const width = image.naturalWidth * ratio;
+  const height = image.naturalHeight * ratio;
+  ctx.drawImage(image, (maxWidth - width) / 2, (maxHeight - height) / 2, width, height);
+  return true;
 }
 
 function drawSignOnCanvas(ctx, sign) {
@@ -1866,11 +1929,30 @@ function drawWarningSymbol(ctx, type, label) {
 }
 
 function signSvg(sign, size = 160) {
+  const assetPath = signAssetPath(sign);
+  if (assetPath) {
+    return `<img class="sign-img" src="${assetPath}" width="${size}" height="${size}" alt="${escapeHtml(sign.name)} sign" loading="lazy" decoding="async">`;
+  }
   return `
     <svg viewBox="0 0 160 160" width="${size}" height="${size}" role="img" aria-label="${escapeHtml(sign.name)} sign">
       ${svgShape(sign)}
     </svg>
   `;
+}
+
+function signAssetPath(sign) {
+  return SIGN_ASSETS[sign.id] || "";
+}
+
+function preloadSignAssets() {
+  Object.entries(SIGN_ASSETS).forEach(([id, path]) => {
+    const image = new Image();
+    image.decoding = "async";
+    image.onload = () => renderSimulator();
+    image.onerror = () => signAssetImages.delete(id);
+    image.src = path;
+    signAssetImages.set(id, image);
+  });
 }
 
 function svgShape(sign) {

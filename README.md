@@ -37,7 +37,7 @@ https://<your-github-username>.github.io/street-sign-studio/
 ## Current Scope
 
 - 46 U.S. sign lessons across regulatory, warning, pedestrian, school, work-zone, and guide signs.
-- Generated SVG-style sign illustrations for every sign.
+- Public-domain MUTCD SVG artwork for 43 signs, with generated fallback art for the remaining guide examples.
 - Scenario simulator with correct and ignored behaviors.
 - Randomized ignored-sign outcomes: crash, near miss, or enforcement response depending on sign risk.
 - Quiz mode that asks students to match signs to expected driver behavior.
@@ -45,8 +45,10 @@ https://<your-github-username>.github.io/street-sign-studio/
 
 ## Source Context
 
-The content is based on public FHWA MUTCD categories, sign principles, and FHWA sign-library naming. Local law and posted conditions still control in real driving.
+The content is based on public FHWA MUTCD categories, sign principles, and FHWA sign-library naming. Bundled sign artwork in `assets/signs` is downloaded by `scripts/fetch-mutcd-assets.mjs` from public-domain MUTCD SVG files on Wikimedia Commons; `assets/signs/_manifest.json` records the source title, source URL, original file, and license for each bundled file. Local law and posted conditions still control in real driving.
 
 - FHWA MUTCD News and current edition notes: https://mutcd.fhwa.dot.gov/mutcd_news.htm
 - FHWA sign principles and types: https://highways.dot.gov/safety/local-rural/maintenance-signs-and-sign-supports/ii-sign-principles-and-types
 - FHWA Signs Library Series R: https://highways.fhwa.dot.gov/federal-lands/cadd-support/signs-library-series-r
+- FHWA Signs Library Series W: https://highways.dot.gov/federal-lands/cadd-support/signs-library-series-w
+- FHWA Signs Library Series S: https://highways.dot.gov/federal-lands/cadd-support/signs-library-series-s

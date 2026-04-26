@@ -1,0 +1,303 @@
+{
+  "yield": {
+    "file": "yield.svg",
+    "sourceTitle": "File:MUTCD R1-2.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R1-2.svg",
+    "originalFile": "MUTCD_R1-2.svg",
+    "license": "Public domain"
+  },
+  "stop": {
+    "file": "stop.svg",
+    "sourceTitle": "File:MUTCD R1-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R1-1.svg",
+    "originalFile": "MUTCD_R1-1.svg",
+    "license": "Public domain"
+  },
+  "speed-limit": {
+    "file": "speed-limit.svg",
+    "sourceTitle": "File:MUTCD R2-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R2-1.svg",
+    "originalFile": "MUTCD_R2-1.svg",
+    "license": "Public domain"
+  },
+  "do-not-enter": {
+    "file": "do-not-enter.svg",
+    "sourceTitle": "File:MUTCD R5-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R5-1.svg",
+    "originalFile": "MUTCD_R5-1.svg",
+    "license": "Public domain"
+  },
+  "wrong-way": {
+    "file": "wrong-way.svg",
+    "sourceTitle": "File:MUTCD R5-1a.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R5-1a.svg",
+    "originalFile": "MUTCD_R5-1a.svg",
+    "license": "Public domain"
+  },
+  "one-way": {
+    "file": "one-way.svg",
+    "sourceTitle": "File:MUTCD R6-1R.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R6-1R.svg",
+    "originalFile": "MUTCD_R6-1R.svg",
+    "license": "Public domain"
+  },
+  "no-left-turn": {
+    "file": "no-left-turn.svg",
+    "sourceTitle": "File:MUTCD R3-2.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R3-2.svg",
+    "originalFile": "MUTCD_R3-2.svg",
+    "license": "Public domain"
+  },
+  "no-right-turn": {
+    "file": "no-right-turn.svg",
+    "sourceTitle": "File:MUTCD R3-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R3-1.svg",
+    "originalFile": "MUTCD_R3-1.svg",
+    "license": "Public domain"
+  },
+  "no-u-turn": {
+    "file": "no-u-turn.svg",
+    "sourceTitle": "File:MUTCD R3-4.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R3-4.svg",
+    "originalFile": "MUTCD_R3-4.svg",
+    "license": "Public domain"
+  },
+  "left-turn-only": {
+    "file": "left-turn-only.svg",
+    "sourceTitle": "File:MUTCD R3-5L.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R3-5L.svg",
+    "originalFile": "MUTCD_R3-5L.svg",
+    "license": "Public domain"
+  },
+  "keep-right": {
+    "file": "keep-right.svg",
+    "sourceTitle": "File:MUTCD R4-7.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R4-7.svg",
+    "originalFile": "MUTCD_R4-7.svg",
+    "license": "Public domain"
+  },
+  "no-parking": {
+    "file": "no-parking.svg",
+    "sourceTitle": "File:MUTCD R7-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R7-1.svg",
+    "originalFile": "MUTCD_R7-1.svg",
+    "license": "Public domain"
+  },
+  "disabled-parking": {
+    "file": "disabled-parking.svg",
+    "sourceTitle": "File:MUTCD R7-8.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R7-8.svg",
+    "originalFile": "MUTCD_R7-8.svg",
+    "license": "Public domain"
+  },
+  "hov": {
+    "file": "hov.svg",
+    "sourceTitle": "File:MUTCD R3-10.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R3-10.svg",
+    "originalFile": "MUTCD_R3-10.svg",
+    "license": "Public domain"
+  },
+  "stop-for-peds": {
+    "file": "stop-for-peds.svg",
+    "sourceTitle": "File:MUTCD R1-6a.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R1-6a.svg",
+    "originalFile": "MUTCD_R1-6a.svg",
+    "license": "Public domain"
+  },
+  "yield-here-peds": {
+    "file": "yield-here-peds.svg",
+    "sourceTitle": "File:MUTCD R1-5aR.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R1-5aR.svg",
+    "originalFile": "MUTCD_R1-5aR.svg",
+    "license": "Public domain"
+  },
+  "railroad-crossbuck": {
+    "file": "railroad-crossbuck.svg",
+    "sourceTitle": "File:MUTCD R15-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R15-1.svg",
+    "originalFile": "MUTCD_R15-1.svg",
+    "license": "Public domain"
+  },
+  "railroad-ahead": {
+    "file": "railroad-ahead.svg",
+    "sourceTitle": "File:MUTCD W10-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W10-1.svg",
+    "originalFile": "MUTCD_W10-1.svg",
+    "license": "Public domain"
+  },
+  "ped-crossing": {
+    "file": "ped-crossing.svg",
+    "sourceTitle": "File:MUTCD W11-2.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W11-2.svg",
+    "originalFile": "MUTCD_W11-2.svg",
+    "license": "Public domain"
+  },
+  "school-crossing": {
+    "file": "school-crossing.svg",
+    "sourceTitle": "File:MUTCD S1-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_S1-1.svg",
+    "originalFile": "MUTCD_S1-1.svg",
+    "license": "Public domain"
+  },
+  "school-speed": {
+    "file": "school-speed.svg",
+    "sourceTitle": "File:MUTCD S5-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_S5-1.svg",
+    "originalFile": "MUTCD_S5-1.svg",
+    "license": "Public domain"
+  },
+  "bike-crossing": {
+    "file": "bike-crossing.svg",
+    "sourceTitle": "File:MUTCD W11-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W11-1.svg",
+    "originalFile": "MUTCD_W11-1.svg",
+    "license": "Public domain"
+  },
+  "signal-ahead": {
+    "file": "signal-ahead.svg",
+    "sourceTitle": "File:MUTCD W3-3.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W3-3.svg",
+    "originalFile": "MUTCD_W3-3.svg",
+    "license": "Public domain"
+  },
+  "stop-ahead": {
+    "file": "stop-ahead.svg",
+    "sourceTitle": "File:MUTCD W3-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W3-1.svg",
+    "originalFile": "MUTCD_W3-1.svg",
+    "license": "Public domain"
+  },
+  "yield-ahead": {
+    "file": "yield-ahead.svg",
+    "sourceTitle": "File:MUTCD W3-2.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W3-2.svg",
+    "originalFile": "MUTCD_W3-2.svg",
+    "license": "Public domain"
+  },
+  "curve-right": {
+    "file": "curve-right.svg",
+    "sourceTitle": "File:MUTCD W1-2R.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W1-2R.svg",
+    "originalFile": "MUTCD_W1-2R.svg",
+    "license": "Public domain"
+  },
+  "sharp-turn-left": {
+    "file": "sharp-turn-left.svg",
+    "sourceTitle": "File:MUTCD W1-1L.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W1-1L.svg",
+    "originalFile": "MUTCD_W1-1L.svg",
+    "license": "Public domain"
+  },
+  "winding-road": {
+    "file": "winding-road.svg",
+    "sourceTitle": "File:MUTCD W1-5R.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W1-5R.svg",
+    "originalFile": "MUTCD_W1-5R.svg",
+    "license": "Public domain"
+  },
+  "slippery": {
+    "file": "slippery.svg",
+    "sourceTitle": "File:MUTCD W8-5.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W8-5.svg",
+    "originalFile": "MUTCD_W8-5.svg",
+    "license": "Public domain"
+  },
+  "hill": {
+    "file": "hill.svg",
+    "sourceTitle": "File:MUTCD W7-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W7-1.svg",
+    "originalFile": "MUTCD_W7-1.svg",
+    "license": "Public domain"
+  },
+  "deer": {
+    "file": "deer.svg",
+    "sourceTitle": "File:MUTCD W11-3.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W11-3.svg",
+    "originalFile": "MUTCD_W11-3.svg",
+    "license": "Public domain"
+  },
+  "merge": {
+    "file": "merge.svg",
+    "sourceTitle": "File:MUTCD W4-1R.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W4-1R.svg",
+    "originalFile": "MUTCD_W4-1R.svg",
+    "license": "Public domain"
+  },
+  "added-lane": {
+    "file": "added-lane.svg",
+    "sourceTitle": "File:MUTCD W4-3R.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W4-3R.svg",
+    "originalFile": "MUTCD_W4-3R.svg",
+    "license": "Public domain"
+  },
+  "lane-ends": {
+    "file": "lane-ends.svg",
+    "sourceTitle": "File:MUTCD W4-2R.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W4-2R.svg",
+    "originalFile": "MUTCD_W4-2R.svg",
+    "license": "Public domain"
+  },
+  "divided-highway": {
+    "file": "divided-highway.svg",
+    "sourceTitle": "File:MUTCD W6-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W6-1.svg",
+    "originalFile": "MUTCD_W6-1.svg",
+    "license": "Public domain"
+  },
+  "two-way": {
+    "file": "two-way.svg",
+    "sourceTitle": "File:MUTCD W6-3.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W6-3.svg",
+    "originalFile": "MUTCD_W6-3.svg",
+    "license": "Public domain"
+  },
+  "low-clearance": {
+    "file": "low-clearance.svg",
+    "sourceTitle": "File:MUTCD W12-2.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W12-2.svg",
+    "originalFile": "MUTCD_W12-2.svg",
+    "license": "Public domain"
+  },
+  "road-work": {
+    "file": "road-work.svg",
+    "sourceTitle": "File:MUTCD CW20-1.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_CW20-1.svg",
+    "originalFile": "MUTCD_CW20-1.svg",
+    "license": "Public domain"
+  },
+  "flagger": {
+    "file": "flagger.svg",
+    "sourceTitle": "File:MUTCD CW20-7.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_CW20-7.svg",
+    "originalFile": "MUTCD_CW20-7.svg",
+    "license": "Public domain"
+  },
+  "detour": {
+    "file": "detour.svg",
+    "sourceTitle": "File:MUTCD M4-9R.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_M4-9R.svg",
+    "originalFile": "MUTCD_M4-9R.svg",
+    "license": "Public domain"
+  },
+  "road-closed": {
+    "file": "road-closed.svg",
+    "sourceTitle": "File:MUTCD R11-2.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_R11-2.svg",
+    "originalFile": "MUTCD_R11-2.svg",
+    "license": "Public domain"
+  },
+  "no-passing": {
+    "file": "no-passing.svg",
+    "sourceTitle": "File:MUTCD W14-3.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_W14-3.svg",
+    "originalFile": "MUTCD_W14-3.svg",
+    "license": "Public domain"
+  },
+  "hospital": {
+    "file": "hospital.svg",
+    "sourceTitle": "File:MUTCD D9-2.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MUTCD_D9-2.svg",
+    "originalFile": "MUTCD_D9-2.svg",
+    "license": "Public domain"
+  }
+}
